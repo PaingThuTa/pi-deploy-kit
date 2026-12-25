@@ -1,10 +1,11 @@
 # pi-deploy-kit
 [Unit]
-Description=Daily @NAME@ data backup
+Description=Hourly @NAME@ data backup
 
 [Timer]
-OnCalendar=*-*-* 05:00:00
-Persistent=true
+# The Pi is not always on, so the time counts from the start and not from the clock.
+OnBootSec=5min
+OnUnitActiveSec=1h
 
 [Install]
 WantedBy=timers.target

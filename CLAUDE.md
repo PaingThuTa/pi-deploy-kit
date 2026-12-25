@@ -83,7 +83,7 @@ Tell the user which checks passed, which failed and which did not run.
 
 ```sh
 cd ~/<NAME>; umask 077
-gunzip -c backups/daily-<date>.json.gz > data/restore.tmp
+gunzip -c backups/backup-<date>.json.gz > data/restore.tmp
 node -e 'JSON.parse(require("fs").readFileSync("data/restore.tmp"))' && echo READY
 ```
 

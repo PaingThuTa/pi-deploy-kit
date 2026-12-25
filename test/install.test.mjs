@@ -88,17 +88,20 @@ test('uninstall removes the services and keeps the files', (t) => {
   assert.ok(existsSync(join(base, 'app/state')));
 });
 
-test('backup copies good JSON, refuses broken JSON and keeps 14 files', (t) => {
+test('backup copies changed JSON, refuses broken JSON and keeps 14 files', (t) => {
   const folder = tempFolder(t);
   const data = join(folder, 'db.json');
   const backup = () => spawnSync(process.execPath, [join(kit, 'bin/backup.mjs'), data, folder], { encoding: 'utf8' });
-  const names = () => readdirSync(folder).filter((name) => name.startsWith('daily-')).sort();
-  for (let day = 10; day < 25; day++) writeFileSync(join(folder, `daily-2020-01-${day}.json.gz`), 'old');
+  const names = () => readdirSync(folder).filter((name) => name.startsWith('backup-')).sort();
+  for (let day = 10; day < 25; day++) writeFileSync(join(folder, `backup-2020-01-${day}.json.gz`), 'old');
   writeFileSync(data, '{"a":');
   assert.notEqual(backup().status, 0);
   assert.equal(names().length, 15);
   writeFileSync(data, '{"a":1}');
   assert.equal(backup().status, 0);
   assert.equal(names().length, 14);
+  const saved = names();
+  assert.match(backup().stdout, /No change/);
+  assert.deepEqual(names(), saved);
   assert.equal(gunzipSync(readFileSync(join(folder, names().at(-1)))).toString(), '{"a":1}');
 });
