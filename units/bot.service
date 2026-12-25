@@ -1,0 +1,17 @@
+# pi-deploy-kit
+[Unit]
+Description=@NAME@ Telegram bot
+After=network-online.target @NAME@.service
+Wants=network-online.target
+
+[Service]
+User=@USER@
+Environment=BASE=@BASE@
+EnvironmentFile=@BASE@/project.env
+EnvironmentFile=@BASE@/.env
+ExecStart=/usr/bin/node @BASE@/bin/bot.mjs
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

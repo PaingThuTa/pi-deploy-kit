@@ -1,0 +1,18 @@
+# pi-deploy-kit
+[Unit]
+Description=@NAME@ check after a boot
+After=network-online.target @NAME@.service @NAME@-tunnel.service
+Wants=network-online.target
+OnFailure=@NAME@-notify@boot.service
+
+[Service]
+Type=oneshot
+User=@USER@
+Environment=BASE=@BASE@
+EnvironmentFile=@BASE@/project.env
+EnvironmentFile=@BASE@/.env
+ExecStart=@BASE@/bin/boot.sh
+TimeoutStartSec=300
+
+[Install]
+WantedBy=multi-user.target

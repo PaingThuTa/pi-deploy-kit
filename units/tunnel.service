@@ -1,0 +1,17 @@
+# pi-deploy-kit
+# The runtime folder is new at each start, so the log holds only the link of this start.
+[Unit]
+Description=@NAME@ Cloudflare quick tunnel
+After=network-online.target @NAME@.service
+Wants=network-online.target
+
+[Service]
+User=@USER@
+RuntimeDirectory=@NAME@-tunnel
+ExecStart=/usr/bin/cloudflared tunnel --no-autoupdate --protocol http2 --edge-ip-version 4 --logfile /run/@NAME@-tunnel/tunnel.log --url http://localhost:@PORT@
+Restart=always
+RestartSec=5
+TimeoutStopSec=10
+
+[Install]
+WantedBy=multi-user.target

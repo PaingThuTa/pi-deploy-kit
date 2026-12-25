@@ -1,0 +1,10 @@
+# pi-deploy-kit
+[Unit]
+Description=Telegram message about the failed unit @NAME@-%i
+
+[Service]
+Type=oneshot
+User=@USER@
+EnvironmentFile=@BASE@/.env
+ExecStart=@BASE@/bin/notify.sh @NAME@-%i.service
+TimeoutStartSec=900

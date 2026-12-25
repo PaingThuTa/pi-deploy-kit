@@ -1,0 +1,16 @@
+# pi-deploy-kit
+[Unit]
+Description=@NAME@ app
+After=network.target
+
+[Service]
+User=@USER@
+WorkingDirectory=@BASE@/app
+Environment=PORT=@PORT@ DATA_DIR=@BASE@/data NODE_ENV=production
+EnvironmentFile=-@BASE@/app.env
+ExecStart=@START@
+Restart=always
+RestartSec=3
+
+[Install]
+WantedBy=multi-user.target
